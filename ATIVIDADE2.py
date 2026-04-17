@@ -28,6 +28,7 @@ QUANTIDADE_NUM = 6
 for i in range(QUANTIDADE_NUM):
     num = int(input(f"Digite o {1+i}ª número: "))
     numarray.append(num)
+
     # Processando cada número
     if num % 2 == 0:
         numpar = num
@@ -45,27 +46,30 @@ for i in range(QUANTIDADE_NUM):
         numpositivo = num
         quantidade_positivos += 1
         numpositivoarray.append(numpositivo)
-    
-    maior_numero = max(numarray)
-    menor_numero = min(numarray)
-
-    soma_geral = sum(numarray)
-    somapar = sum(numparesarray)
-    somaimpar = sum(numimparesarray)
-    
-    quantidade_impares_media = len(numimparesarray)
-    quantidade_pares_media = len(numparesarray)
-    
-    media_geral = calculando_media_geral(sum(numarray), len(numarray))
-    media_impares = somaimpar / quantidade_impares
-    media_pares = somapar / quantidade_pares
 
 
+maior_numero = max(numarray)
+menor_numero = min(numarray)
 
+soma_geral = sum(numarray)
+somapar = sum(numparesarray)
+somaimpar = sum(numimparesarray)
 # Calculando as médias
+media_geral = calculando_media_geral(sum(numarray), len(numarray))
+if len(numparesarray) > 0:
+    media_pares = somapar / len(numparesarray)
+else:
+    media_pares = None
+if len(numimparesarray) > 0:
+    media_impares = somaimpar / len(numimparesarray)
+else:
+    media_impares = None
+    
 # Imprimindo as estatísticas
 print("\nEstatísticas dos números:")
 
+print(f"Números Inseridos: {numarray}")
+print(f"Invertido a Sequência de Números: {numarray[::-1]}")
 print(f"Quantidade de Números Pares: {quantidade_pares}")
 print(f"Quantidade de de Números ímpares: {quantidade_impares}")
 print(f"Quantidade de Números Positivos: {quantidade_positivos}")
@@ -79,3 +83,4 @@ print(f"Maior Número: {maior_numero}")
 print(f"Menor Número: {menor_numero}")
 print(f"Média dos Números inseridos: {media_geral:.2f}")
 print(f"Média dos Números Impares: {media_impares}")
+print(f"Média dos Números Pares: {media_pares}")
